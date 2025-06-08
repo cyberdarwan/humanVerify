@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Verification</title>
+    <script src="tracking.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Add Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9f0f7 100%);
+        }
+        .interaction-area {
+            transition: all 0.3s ease;
+        }
+        .interaction-area:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .verify-button {
+            transition: all 0.3s ease;
+        }
+        .verify-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-2xl">
+        <!-- Main Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Human Verification</h1>
+                <p class="text-gray-600">Please complete the verification to continue</p>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Verification Progress</span>
+                    <span class="text-sm text-gray-500">5 seconds required</span>
+                </div>
+                <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Interaction Area -->
+            <div id="interaction-area"
+                class="interaction-area w-full h-96 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-6 mb-8 flex flex-col items-center justify-center cursor-pointer">
+                <!-- Interactive Elements -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Interactive Verification</h3>
+                    <p class="text-gray-600 mb-4">Move your mouse, click, or type in this area</p>
+                    <div class="flex space-x-4 justify-center">
+                        <div class="px-4 py-2 bg-blue-50 rounded-lg">
+                            <span class="text-sm text-blue-600">Mouse Movement</span>
+                        </div>
+                        <div class="px-4 py-2 bg-blue-50 rounded-lg">
+                            <span class="text-sm text-blue-600">Clicks</span>
+                        </div>
+                        <div class="px-4 py-2 bg-blue-50 rounded-lg">
+                            <span class="text-sm text-blue-600">Typing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verify Button -->
+            <button onclick="sendTestRequest()"
+                class="verify-button w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center">
+                <span>Verify Now</span>
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Footer Note -->
+        <p class="text-center text-gray-500 text-sm mt-6">
+            This verification helps us maintain a secure environment
+        </p>
+    </div>
+</body>
+</html>
